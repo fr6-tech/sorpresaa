@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carta para ti</title>
+  <style>
+    :root { --bg2: url('https://cdn.fondecranvip.com/2025/05/IrpguGiJ-fond-decran-Snoopy-31.webp'); --red: #d81b60; --light: #fff; --dark: #1a1a1a; --shadow: rgba(0,0,0,.25); --yellow: #d4b328; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, sans-serif; color: var(--dark); background: var(--yellow); display: grid; place-items: center; }
+    body.surprise { background-image: var(--bg2); background-size: cover; background-position: center; background-attachment: fixed; }
+    body.surprise .backdrop { display: none; }
+    .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.25); backdrop-filter: blur(2px); }
+    .scene { position: relative; width: min(92vw, 420px); display: grid; gap: 16px; place-items: center; z-index: 1; }
+    .title { color: #fff; text-shadow: 0 2px 10px var(--shadow); font-weight: 700; letter-spacing: .5px; }
+    .envelope { position: relative; width: 100%; aspect-ratio: 4/3; border-radius: 16px; box-shadow: 0 12px 40px var(--shadow); overflow: hidden; perspective: 800px; }
+    .envelope .body { position: absolute; inset: 0; border-radius: 16px; background: linear-gradient(#d81b60,#b31249); }
+    .envelope .flap { position: absolute; left: 0; right: 0; top: 0; height: 58%; background: linear-gradient(#ff558f,#d61b64); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 0%; transition: transform .6s cubic-bezier(.2,.8,.2,1); z-index: 3; box-shadow: 0 6px 20px var(--shadow); }
+    .envelope .pocket { position: absolute; left: 0; right: 0; bottom: 0; height: 60%; background: linear-gradient(#b31249,#8e0f3b); clip-path: polygon(0 0, 50% 100%, 100% 0); z-index: 2; }
+    .envelope .seal { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -25%); width: 54px; height: 54px; border-radius: 50%; background: #ffd8e6; box-shadow: 0 6px 16px var(--shadow); z-index: 4; display: grid; place-items: center; }
+    .envelope .seal .heart { position: relative; width: 18px; height: 18px; background: #d81b60; transform: rotate(-45deg); }
+    .envelope .seal .heart::before, .envelope .seal .heart::after { content: ""; position: absolute; width: 18px; height: 18px; background: #d81b60; border-radius: 50%; }
+    .envelope .seal .heart::before { top: -9px; left: 0; }
+    .envelope .seal .heart::after { left: 9px; top: 0; }
+    .letter { position: absolute; left: 50%; top: 56%; transform: translate(-50%, 0) translateY(85%); width: 84%; background: var(--light); border-radius: 12px; padding: 18px 16px; box-shadow: 0 10px 30px var(--shadow); transition: transform .9s cubic-bezier(.2,.8,.2,1), opacity .6s ease; opacity: .98; z-index: 1; }
+    .scene.open .envelope .flap { transform: rotateX(180deg); }
+    .scene.open .envelope { overflow: visible; }
+    .scene.open .envelope .seal { transform: translate(-50%, -25%) scale(.1); opacity: 0; transition: transform .4s ease, opacity .4s ease; }
+    .scene.open .letter { transform: translate(-50%, -42%) translateY(-20%); z-index: 4; }
+    .letter h1 { margin: 0 0 8px; font-size: 22px; }
+    .letter p { margin: 10px 0; line-height: 1.6; font-size: 16px; }
+    .letter .sig { margin-top: 12px; font-weight: 600; }
+    .actions { display: grid; place-items: center; gap: 8px; }
+    button { appearance: none; border: 0; border-radius: 999px; padding: 12px 18px; font-weight: 600; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease, opacity .25s ease; }
+    #btnAbre { background: #fff; color: #d81b60; box-shadow: 0 8px 20px var(--shadow); }
+    #btnAbre:hover { transform: translateY(-1px); box-shadow: 0 10px 24px var(--shadow); }
+    .scene.open #btnAbre { opacity: 0; pointer-events: none; }
+    #btnSorpresa { background: #d81b60; color: #fff; width: 100%; box-shadow: 0 8px 20px var(--shadow); }
+    #btnSorpresa:hover { transform: translateY(-1px); box-shadow: 0 10px 24px var(--shadow); }
+    .sorpresa { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: #fff; visibility: hidden; opacity: 0; transition: opacity .5s ease, visibility .5s ease; z-index: 2; }
+    .sorpresa.visible { visibility: visible; opacity: 1; }
+    .sorpresa .card { background: rgba(0,0,0,.35); padding: 18px 22px; border-radius: 16px; box-shadow: 0 10px 30px var(--shadow); }
+    .sorpresa h2 { margin: 0 0 10px; font-size: 24px; }
+    .sorpresa a { color: #fff; font-weight: 700; text-decoration: none; background: rgba(255,255,255,.18); padding: 10px 14px; border-radius: 999px; display: inline-block; }
+    .sorpresa a:hover { background: rgba(255,255,255,.28); }
+  </style>
+</head>
+<body>
+  <div class="backdrop"></div>
+  <main class="scene">
+    <h1 class="title">Espero te guste</h1>
+    <div class="envelope">
+      <div class="body"></div>
+      <div class="flap"></div>
+      <div class="pocket"></div>
+      <div class="seal"><div class="heart"></div></div>
+      <div class="letter" id="carta">
+        <h1>Hola, amor</h1>
+        <p>
+          Quise hacer algo bonito para ti. Cada detalle de esta carta está
+          hecho con cariño, pensando en ti y en lo que me haces sentir.
+        </p>
+        <p>
+          Gracias por ser mi persona favorita. Eres mi lugar seguro y mi razón
+          de felicidad. Te adoro mucho mi colazoncito.
+        </p>
+        <p class="sig">hecho con todo mi amor.</p>
+        <div class="actions">
+          <button id="btnSorpresa">Presiona aquí para ver una sorpresa</button>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="btnAbre">Abre</button>
+    </div>
+  </main>
+  <section class="sorpresa" id="sorpresa">
+    <div class="card">
+      <h2>Esto lo hice pensando en ti</h2>
+      <p>
+        <a href="https://open.spotify.com/playlist/2f8zEckk2V1PKBf8p0NCan?si=779ef47389ec4af6&pt=35e0fd806039aff0fba774466db6c625" target="_blank" rel="noopener noreferrer">Ver sorpresa</a>
+      </p>
+    </div>
+  </section>
+  <script>
+    const scene = document.querySelector('.scene');
+    const btnAbre = document.getElementById('btnAbre');
+    const btnSorpresa = document.getElementById('btnSorpresa');
+    const sorpresa = document.getElementById('sorpresa');
+    btnAbre.addEventListener('click', () => { scene.classList.add('open'); });
+    btnSorpresa.addEventListener('click', () => { document.body.classList.add('surprise'); scene.style.display = 'none'; sorpresa.classList.add('visible'); });
+  </script>
+</body>
+</html>
